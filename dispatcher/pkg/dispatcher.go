@@ -38,7 +38,7 @@ func Dispatcher() {
 	}
 
 	slog.Info("Initiating RMQ connection...")
-	amqpURL := os.Getenv("RABBITMQ_URL")
+	amqpURL := os.Getenv("RMQ_URL")
 	if amqpURL == "" {
 		slog.Error("Fatal: RMQ url not found in environment!")
 		os.Exit(1)

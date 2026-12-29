@@ -121,7 +121,7 @@ func (env *ServerEnv) SubmissionReciever(w http.ResponseWriter, r *http.Request)
 
 	if err := env.rmqm.Publish(
 		r.Context(),
-		os.Getenv("RABBITMQ_QUEUE_NAME"),
+		os.Getenv("RMQ_QUEUE_NAME"),
 		msg,
 	); err != nil {
 		slog.Error("Failed to publish message to RabbitMQ", "submission_id", submission.SubmissionID, "error", err)

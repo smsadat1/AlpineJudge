@@ -44,7 +44,7 @@ func NewRunnerTestFactory() *TestFactory {
 	s3Password := os.Getenv("TEST_S3_PASSWORD")
 	s3URL := os.Getenv("TEST_S3_URL")
 	rmqURL := os.Getenv("TEST_RABBITMQ_URL")
-	rmqq := os.Getenv("RABBITMQ_QUEUE_NAME")
+	rmqq := os.Getenv("RMQ_QUEUE_NAME")
 
 	return &TestFactory{
 		s3URL:        s3URL,
