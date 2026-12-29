@@ -20,7 +20,7 @@ func Runner() {
 
 	// godotenv.Load(".env")
 
-	rmqm, err := shared.NewRMQManager(ctx, os.Getenv("RABBITMQ_URL"))
+	rmqm, err := shared.NewRMQManager(ctx, os.Getenv("RMQ_URL"))
 	if err != nil {
 		slog.Error("Fatal: RabbitMQ connection broken", "error", err)
 		os.Exit(1)
@@ -28,14 +28,14 @@ func Runner() {
 	defer rmqm.Close()
 
 	slog.Info("Initializing S3...")
-	bukcetName := os.Getenv("MINIO_S3_BUCKET")
+	bukcetName := os.Getenv("S3_BUCKET")
 	s3m, err := shared.InitS3Manager(
 		ctx,
 		bukcetName,
-		os.Getenv("MINIO_S3_REGION_NAME"),
-		os.Getenv("MINIO_S3_USERNAME"),
-		os.Getenv("MINIO_S3_PASSWORD"),
-		os.Getenv("MINIO_S3_API"),
+		os.Getenv("S3_REGION_NAME"),
+		os.Getenv("S3_USERNAME"),
+		os.Getenv("S3_PASSWORD"),
+		os.Getenv("S3_API"),
 	)
 	if err != nil {
 		slog.Error("Fatal: S3 Storage initialization aborted", "error", err)
@@ -61,8 +61,8 @@ func Runner() {
 		Client:    client,
 		S3:        s3m,
 		Rmq:       rmqm,
-		JobQueue:  os.Getenv("RABBITMQ_QUEUE_NAME"),
-		SSEQueue:  os.Getenv("RABBITMQ_SSE_QUEUE_NAME"),
+		JobQueue:  os.Getenv("RMQ_QUEUE_NAME"),
+		SSEQueue:  os.Getenv("RMQ_SSE_QUEUE_NAME"),
 		Namespace: os.Getenv("CONTAINER_NAMESPACE"),
 	}
 
