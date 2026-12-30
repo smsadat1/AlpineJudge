@@ -1,11 +1,12 @@
-go 1.26.3
+go 1.27.5
 
 use (
+	./ajagent
 	./dispatcher
 	./runner
 	./runner/utils
 	./shared
 	./tests
+	./testmaker
 	./tests/assert
-	./ajagent
 )
